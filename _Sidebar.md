@@ -1,5 +1,6 @@
 # Overview
 [[Concept]]
 
-# Getting Started
-[Server Side](https://github.com/PedroCavaleiro/api-app-authentication/wiki/%5BServer%5D-Getting-Started)
+# Server Side Usage
+[Getting Started](https://github.com/PedroCavaleiro/api-app-authentication/wiki/%5BServer%5D-Getting-Started)
+* [Python](https://github.com/PedroCavaleiro/api-app-authentication/wiki/%5BServer%5D-Python)

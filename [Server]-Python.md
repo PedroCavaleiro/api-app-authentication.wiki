@@ -5,10 +5,10 @@ First and foremost import the required files and initialize the library
 # make sure to import everything since there are exceptions referenced in this file
 from appauth import *
 
-class App(object):
-    # during the initialization of the class we must pass a array of tuples containing the APPID and APPKey
-    # they should have a format like this `[("appid1", "app1key")]`
-    self._appauth = AppAuthenticationServer(apps)
+
+# during the initialization of the class we must pass a array of tuples containing the APPID and APPKey
+# they should have a format like this `[("appid1", "app1key")]`
+appauth = AppAuthenticationServer(apps)
 ```
 
 Now that we have the library initialized we can start using it, the following example is using Flask, but the same principle applies to other servers
@@ -17,7 +17,7 @@ Now that we have the library initialized we can start using it, the following ex
 @app.route("/auth/login", methods=['POST'])
 def login():
     try:
-        if not self._appauth.authenticateApp(request.headers, request.method, dict(request.form)):
+        if not appauth.authenticateApp(request.headers, request.method, dict(request.form)):
             return json.dumps({ "error": "Unknown error authenticating app" }) # something went wrong here
     except (InvalidAppAuthenticationChallenge, AppAuthHeaderNotFound, InvalidMethod, InvalidBody, AppIdNotFound) as ex:
         return json.dumps({ "error": ex.message })

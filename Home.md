@@ -7,5 +7,3 @@ It aims to be easy to use but the main requirement is that you or the API develo
 It's currently written in the following languages, but more to come
 
 * Python
-* C#
-* Swift

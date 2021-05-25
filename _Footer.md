@@ -1,3 +1,1 @@
-Developed by: Pedro Cavaleiro
-
-Website: [PCDev](https://pcdev.pt)
+Developed by: [Pedro Cavaleiro](https://pcdev.pt)

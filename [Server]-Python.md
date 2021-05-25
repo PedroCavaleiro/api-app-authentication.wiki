@@ -1,4 +1,8 @@
-Using API APP Authentication Library with an Python written server
+## Dependencies
+
+_No dependencies required_
+
+## Using API APP Authentication Library with an Python written server
 
 First and foremost import the required files and initialize the library
 ```python

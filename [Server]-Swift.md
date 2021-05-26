@@ -24,7 +24,7 @@ struct YourController: RouteCollection {
         // this initialization should be performed before the request
         do {
             self.appAuth = try AppAuthenticationServer(authorizedApps: apps)
-        catch CompareErrors.NoAppsProvided {
+        catch AppAuthenticationServer.CompareErrors.NoAppsProvided {
             print("no authorized apps")
         }
     }
@@ -46,9 +46,9 @@ private func loginUser(_ req: Request) throws -> EventLoopFuture<Response> {
     do {
         try self.appAuth.authenticateApp(headers: headers, body: loginData, method: .POST)
     }
-    catch AppIdNotFound { print("app id not found") }
-    catch InvalidChallenge { print("invalid challenge") }
-    catch HeadersNotFound(let missingHeader) { print("Missing headers \(missingHeader.rawValue)") }
+    catch AppAuthenticationServer.AuthenticationError.AppIdNotFound { print("app id not found") }
+    catch AppAuthenticationServer.AuthenticationError.InvalidChallenge { print("invalid challenge") }
+    catch AppAuthenticationServer.AuthenticationError.HeadersNotFound(let missingHeader) { print("Missing headers \(missingHeader.rawValue)") }
 }
 
 // method without body (in this example a GET)
@@ -60,9 +60,9 @@ private func getEmail(_ req: Request) throws -> EventLoopFuture<Response> {
     do {
         try self.appAuth.authenticateApp(headers: headers, method: .GET)
     }
-    catch AppIdNotFound { print("app id not found") }
-    catch InvalidChallenge { print("invalid challenge") }
-    catch HeadersNotFound(let missingHeader) { print("Missing headers \(missingHeader.rawValue)") }
+    catch AppAuthenticationServer.AuthenticationError.AppIdNotFound { print("app id not found") }
+    catch AppAuthenticationServer.AuthenticationError.InvalidChallenge { print("invalid challenge") }
+    catch AppAuthenticationServer.AuthenticationError.HeadersNotFound(let missingHeader) { print("Missing headers \(missingHeader.rawValue)") }
 }
 ```
 
